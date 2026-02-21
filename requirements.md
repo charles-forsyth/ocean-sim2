@@ -1,35 +1,38 @@
-# Requirements Document: Thunderstorm at Sea Simulation
+# Requirements Document: Thunderstorm at Sea Simulation (SVG Enhanced)
 
 ## Mission Statement
-Convert the existing photorealistic ocean simulation into a dynamic "thunderstorm at sea" environment. The scene must feature storm clouds, significant wind-driven waves, and visible ocean mist/spray blowing off the wave crests. The simulation must be robust and undergo continuous testing until the effect is convincingly achieved.
+Transform the ocean simulation into a dramatic "thunderstorm at sea" environment. This includes realistic storm clouds, turbulent wind-driven waves, and ocean mist blowing off the waves. Crucially, the simulation must now incorporate custom-generated SVG assets to enhance visual elements like lightning, UI icons, or cloud textures.
 
 ## User Stories
-*   **As a user,** I want to see a dark, stormy sky instead of a clear day, so that the atmosphere feels like a thunderstorm.
-*   **As a user,** I want to see large, turbulent, wind-driven waves that convey the power of a storm at sea.
-*   **As a user,** I want to see mist or sea spray blowing off the tops of the waves, simulating high wind conditions.
-*   **As a user,** I want the simulation to run smoothly in the browser without significant performance degradation.
+*   **As a user,** I want to feel the intensity of a storm through dark, moody lighting and heavy atmospheric effects.
+*   **As a user,** I want to see visual cues for the storm, such as lightning flashes or stylized storm clouds, potentially driven by SVG assets.
+*   **As a user,** I want to see the physical effects of high winds, such as large waves and mist spray.
+*   **As a user,** I want a performant experience that remains stable despite the added complexity.
 
 ## Acceptance Criteria
-1.  **Atmosphere & Lighting (Storm Clouds):**
-    *   The sky simulation must be modified to represent a dark, overcast, stormy environment.
-    *   Sunlight intensity and color must be adjusted to match a stormy setting (reduced brightness, cooler/greyer tones).
-    *   Fog or atmospheric haze should be present to reduce visibility and enhance the storm aesthetic.
+1.  **Atmospheric Storm Environment:**
+    *   Implement a dark, overcast sky using `Sky.js` or custom shaders.
+    *   Integrate scene-wide fog (`THREE.FogExp2`) to simulate heavy rain and reduced visibility.
+    *   Adjust sun lighting to be dim and cool-toned.
 
-2.  **Water Dynamics (Wind Waves):**
-    *   The ocean surface must exhibit high distortion and large wave heights consistent with a severe storm.
-    *   The wave animation speed must be increased to simulate strong winds.
-    *   The base water color should be darker to reflect the stormy sky.
+2.  **Turbulent Water Dynamics:**
+    *   Configure the `Water` shader with high distortion and large wave sizes.
+    *   Ensure wave animation speed reflects gale-force winds.
 
-3.  **Particle System (Ocean Mist):**
-    *   A particle system must be implemented to simulate sea spray or mist.
-    *   The mist particles must be generated dynamically near the wave crests or across the surface.
-    *   The particles must move horizontally to simulate being blown by strong winds.
-    *   The mist effect must blend naturally with the ocean and sky.
+3.  **Mist & Particle Effects:**
+    *   Maintain or improve the `MistParticleSystem` to simulate sea spray.
+    *   Ensure particles are influenced by a wind vector.
 
-4.  **Testing & Stability:**
-    *   The simulation must render without WebGL errors.
-    *   The implementation must be iteratively tested and refined until the visual result is convincing and stable.
+4.  **SVG Asset Integration:**
+    *   Create and integrate at least one SVG-based visual element (e.g., lightning bolt sprites, storm cloud overlays, or custom UI icons).
+    *   SVGs must be loaded and rendered within the Three.js context (e.g., as textures or sprites).
+
+5.  **Technical Performance & Stability:**
+    *   The application must maintain a stable frame rate (>30 FPS) on modern browsers.
+    *   All TypeScript interfaces must be respected.
+    *   The "Local Gauntlet" (lint, build, test) must pass.
 
 ## Edge Cases
-*   **Performance on Low-End Devices:** The addition of particle systems (mist) could impact frame rates. The mist implementation should be optimized (e.g., limiting particle count, using efficient materials) to maintain a reasonable frame rate.
-*   **Camera Clipping:** With very large waves, the camera might clip through the water surface. The camera constraints must be updated to prevent the viewer from going underwater if the wave height increases significantly.
+*   **SVG Scaling:** Ensure SVG textures remain crisp across different zoom levels or resolutions.
+*   **Resource Leaks:** Properly dispose of SVG-based textures if the simulation is reset.
+*   **Hardware Compatibility:** Verify that the particle system and SVG overlays don't crash mobile or lower-end GPU browsers.

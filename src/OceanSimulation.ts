@@ -4,6 +4,7 @@ import { IOceanSimulation } from './interfaces';
 import { AtmosphereController } from './AtmosphereController';
 import { WaterController } from './WaterController';
 import { MistParticleSystem } from './MistParticleSystem';
+import { LightningController } from './LightningController';
 
 export class OceanSimulation implements IOceanSimulation {
     public scene: THREE.Scene;
@@ -14,6 +15,7 @@ export class OceanSimulation implements IOceanSimulation {
     private atmosphere: AtmosphereController;
     private water: WaterController;
     private mist: MistParticleSystem;
+    private lightning: LightningController;
     private clock: THREE.Clock;
     private isRunning = false;
 
@@ -32,6 +34,7 @@ export class OceanSimulation implements IOceanSimulation {
         this.atmosphere = new AtmosphereController();
         this.water = new WaterController();
         this.mist = new MistParticleSystem();
+        this.lightning = new LightningController();
         this.clock = new THREE.Clock();
 
         window.addEventListener('resize', this.onWindowResize.bind(this));
@@ -53,6 +56,12 @@ export class OceanSimulation implements IOceanSimulation {
 
         // Setup Mist
         this.mist.setupParticles(this.scene);
+        
+        // Setup Lightning (SVG)
+        this.lightning.setupLightning(this.scene);
+        this.lightning.loadSVG('assets/lightning.svg').catch(err => {
+             console.warn('Failed to load lightning SVG', err);
+        });
 
         // Setup Controls
         this.controls = new OrbitControls(this.camera, this.renderer.domElement);
@@ -83,6 +92,9 @@ export class OceanSimulation implements IOceanSimulation {
         
         // update mist blowing horizontally (high wind speed)
         this.mist.update(delta, 100.0);
+        
+        // update lightning flashes
+        this.lightning.update(delta);
 
         this.controls.update();
         this.renderer.render(this.scene, this.camera);
