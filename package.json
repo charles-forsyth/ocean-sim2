@@ -1,6 +1,6 @@
 {
   "name": "ocean-sim2",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Photorealistic thunderstorm at sea simulation",
   "type": "module",
   "scripts": {
