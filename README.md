@@ -1,25 +1,51 @@
-# Photorealistic Ocean Simulation
+# Photorealistic Ocean Simulation: Thunderstorm at Sea
 
 A browser-based photorealistic ocean simulation powered by [Three.js](https://threejs.org/).
 
+This project simulates a dramatic thunderstorm at sea, featuring dark overcast skies, large wind-driven ocean waves, and dynamic sea spray blowing off the wave crests.
+
 ## Features
 
-- Dynamic, wave-based water shader (`Water.js`) with realistic sun reflection, refraction, and surface distortion.
-- Realistic sky lighting model (`Sky.js`) reacting accurately to atmospheric scattering parameters.
-- User interface (GUI) to tweak sun position, wave speed, and distortion in real-time.
+- **Storm Atmosphere:** Dark, cloudy sky lighting with thick atmospheric fog to restrict visibility.
+- **Turbulent Waves:** High-distortion water shader (`Water.js`) simulating the chaos and scale of a storm.
+- **Dynamic Sea Spray:** A custom `MistParticleSystem` that generates and animates mist blowing horizontally across the ocean surface to mimic high winds.
+- **Robust Architecture:** Built with TypeScript, Vite, and fully unit-tested with Vitest.
 
-## How to Run
+## Prerequisites
 
-Because of browser CORS requirements when loading local modules and textures, the files need to be served via a web server. 
+- Node.js (v18 or higher recommended)
+- npm
 
-### Quick Start
+## Installation & Setup
 
-Run the included `start.sh` script to launch a Python HTTP server:
+1. **Install Dependencies:**
+   ```bash
+   npm install
+   ```
+
+2. **Run Development Server:**
+   ```bash
+   npm run dev
+   ```
+   Navigate to the local URL provided by Vite (usually `http://localhost:8080` or `http://localhost:5173`).
+
+## Building & Testing
+
+- **Build for Production:**
+  ```bash
+  npm run build
+  ```
+  This will transpile the TypeScript and output the optimized bundle to the `dist/` directory.
+
+- **Run Tests:**
+  ```bash
+  npm run test
+  ```
+  Executes the Vitest suite against the core simulation controllers.
+
+## Legacy Start Script
+
+If you just want to view a pre-built or vanilla HTML version without Node.js tooling, a legacy python server script is provided, though the Vite workflow is recommended for active development.
 ```bash
 ./start.sh
 ```
-
-Navigate to `http://localhost:8080` in your web browser.
-
-### Alternative
-If you have Node.js installed, you can also use `npx http-server` or `npx serve`.
