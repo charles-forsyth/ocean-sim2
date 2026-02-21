@@ -1,18 +1,13 @@
-# Release Notes: v1.0.0 (Thunderstorm at Sea Update)
+# Release Notes: v1.0.2 (SVG Lightning Update)
 
 ## Overview
-This major update completely transforms the project from a calm, vanilla HTML/JS ocean visualization into a robust, TypeScript-based "Thunderstorm at Sea" simulation. The architecture has been overhauled to support modularity, strict typing, and comprehensive unit testing.
+This update enhances the thunderstorm simulation by introducing dynamically loaded vector assets. A new custom SVG representing a lightning bolt is now integrated into the scene, providing dramatic atmospheric flashes.
 
 ## New Features
-*   **Storm Atmosphere (`AtmosphereController`):** Replaced the sunny sky with a dark, moody environment featuring low ambient light and thick, immersive fog (`THREE.FogExp2`).
-*   **Turbulent Ocean (`WaterController`):** Significantly increased the wave distortion scale, wave size, and animation speed to accurately simulate a violent, wind-driven sea.
-*   **Dynamic Sea Spray (`MistParticleSystem`):** Introduced a brand new custom particle system. Thousands of semi-transparent mist particles now spawn near the water surface and blow horizontally to simulate gale-force winds whipping spray off the waves.
+*   **SVG Lightning Bolts (`LightningController`):** Introduced a new system to load and parse SVG files via Three.js's `SVGLoader`. The application now loads `assets/lightning.svg`, converts the vector paths into 3D geometry (`THREE.ShapeGeometry`), and animates its visibility and emissive light to simulate realistic lightning strikes.
+*   **Dynamic Flashing Animation:** The lightning bolts appear at randomized intervals (2 to 8 seconds) and at randomized positions in the distant sky. During a strike, the intensity of an associated ambient light flickers to illuminate the storm clouds and waves.
 
 ## Architectural Changes
-*   **TypeScript Migration:** The codebase has been fully migrated to TypeScript, leveraging interfaces (e.g., `IOceanSimulation`, `IAtmosphereController`) for improved maintainability.
-*   **Vite Toolchain:** Replaced the simple Python HTTP server workflow with Vite for fast Hot Module Replacement (HMR) and optimized production builds.
-*   **Vitest Integration:** Introduced a full unit testing suite (`tests/*.test.ts`) powered by Vitest, ensuring the core controllers behave as expected without requiring a browser environment (using `jsdom`).
-*   **Modular Design:** The monolithic `main.js` has been refactored into focused, single-responsibility classes (`OceanSimulation`, `AtmosphereController`, `WaterController`, `MistParticleSystem`).
-
-## Upgrade Instructions
-Developers pulling this release must run `npm install` to download the new build tools and dependencies. Start the development server using `npm run dev`.
+*   **SVGLoader Integration:** Added `SVGLoader` from `three/addons` to handle the parsing of SVG vector graphics into usable Three.js shapes.
+*   **Interface Extension:** Expanded `src/interfaces.ts` with `ILightningController` to enforce the contract for SVG loading (`loadSVG`) and animation updates (`update`).
+*   **Test Coverage:** Added `tests/lightning.test.ts` to ensure the structural integrity of the `LightningController` and its asynchronous loading capabilities.
